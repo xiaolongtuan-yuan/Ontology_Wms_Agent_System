@@ -1,7 +1,10 @@
 version: "3.9"
 services:
   wms-agent:
-    build: .
+    build:
+      context: .
+      args:
+        - REGISTRY_MIRROR=${REGISTRY_MIRROR:-docker.1ms.run}
     image: wms-agent:latest
     container_name: wms-agent
     ports:

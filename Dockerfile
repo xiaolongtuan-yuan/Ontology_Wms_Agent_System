@@ -1,23 +1,29 @@
+# ── 镜像加速（默认使用 docker.1ms.run，可 override）──
+ARG REGISTRY_MIRROR=docker.1ms.run
+ARG NPM_MIRROR=https://registry.npmmirror.com
+
 # ── Stage 1: Build Frontend ──
-FROM node:20-alpine AS frontend-builder
+FROM ${REGISTRY_MIRROR}/library/node:20-alpine AS frontend-builder
 WORKDIR /app/frontend
 COPY frontend_web/package.json frontend_web/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --registry=${NPM_MIRROR} --no-audit --no-fund
 COPY frontend_web/ ./
 RUN npm run build
 
 # ── Stage 2: Python Runtime ──
-FROM python:3.11-slim AS runtime
+FROM ${REGISTRY_MIRROR}/library/python:3.11-slim AS runtime
 WORKDIR /app
 
-# 系统依赖
+# 系统依赖 + pip 镜像加速
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Python 依赖
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    -i https://mirrors.aliyun.com/pypi/simple/ \
+    --trusted-host mirrors.aliyun.com
 
 # 后端源码
 COPY agent/ ./agent/
