@@ -1,0 +1,313 @@
+/* WMS 语义化智能仓储 Agent — 全局样式 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  padding: 14px 24px;
+  border-bottom: 1px solid #1e293b;
+  background: #0b1220;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  color: #f1f5f9;
+  font-size: 20px;
+  margin: 0;
+}
+
+.app-header .subtitle {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ── 双栏布局 ── */
+.two-panel {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .two-panel { grid-template-columns: 1fr; }
+}
+
+/* ── 左侧：对话侧边栏 ── */
+.chat-sidebar {
+  background: #111c33;
+  border-right: 1px solid #1e293b;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.chat-result-area {
+  margin-top: 12px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* ── 右侧：图可视化面板 ── */
+.graph-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.graph-stats {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── 面板标题 ── */
+.panel-title {
+  color: #e2e8f0;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── vis-network 容器 ── */
+.vis-network:focus { outline: none; }
+.vis-tooltip { display: none !important; }
+
+/* ── 自定义 Tooltip ── */
+.graph-tooltip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 16px;
+  min-width: 220px;
+  max-width: 320px;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tooltip-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 2px;
+}
+
+.tooltip-type {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tooltip-section {
+  margin-top: 8px;
+}
+
+.tooltip-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 2px;
+}
+
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+.tooltip-key {
+  color: #94a3b8;
+  margin-right: 8px;
+}
+
+.tooltip-val {
+  color: #e2e8f0;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tooltip-method {
+  font-size: 12px;
+  color: #a5b4fc;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  padding: 1px 0;
+}
+
+.tooltip-method::before {
+  content: '▸ ';
+  color: #6366f1;
+}
+
+/* ── 推理步骤 ── */
+.reasoning-step {
+  padding: 6px 10px;
+  margin: 4px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  line-height: 1.5;
+  word-break: break-all;
+}
+.step-intent { background: #16324f; border-left: 3px solid #3b82f6; color: #bfdbfe; }
+.step-entity { background: #143d34; border-left: 3px solid #22c55e; color: #bbf7d0; }
+.step-plan   { background: #3d3114; border-left: 3px solid #f59e0b; color: #fde68a; }
+.step-exec   { background: #31143d; border-left: 3px solid #a855f7; color: #e9d5ff; }
+.step-synth  { background: #3d1420; border-left: 3px solid #ef4444; color: #fecaca; }
+
+/* ── 流式推理 ── */
+.stream-thought {
+  background: #16324f;
+  border-left: 3px solid #3b82f6;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #93c5fd;
+  margin: 8px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.step-num {
+  color: #64748b;
+  font-size: 11px;
+  margin-right: 6px;
+  font-family: monospace;
+}
+.step-action-tag {
+  color: #22c55e;
+  font-size: 11px;
+  margin-right: 6px;
+  font-family: monospace;
+  background: #143d34;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.step-obs {
+  color: #94a3b8;
+  font-size: 11px;
+  word-break: break-all;
+}
+
+/* ── 答案 (Markdown) ── */
+.answer-box {
+  background: #0b1220;
+  border: 1px solid #1e3a5f;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 10px 0;
+  color: #e2e8f0;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.answer-box p { margin: 0 0 8px 0; }
+.answer-box p:last-child { margin-bottom: 0; }
+.answer-box strong { color: #93c5fd; }
+.answer-box code {
+  background: #1e293b;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #fbbf24;
+}
+.answer-box pre {
+  background: #0f172a;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.answer-box ul, .answer-box ol { padding-left: 20px; margin: 4px 0; }
+.answer-box li { margin: 2px 0; }
+.answer-box a { color: #6366f1; }
+
+/* ── 快捷查询按钮 ── */
+.quick-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+/* ── JSON Dump ── */
+.json-dump {
+  background: #0b1220;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #a5b4fc;
+  overflow-x: auto;
+  margin-top: 8px;
+  border: 1px solid #1e293b;
+}
+
+/* ── 滚动条 ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Ant Design 暗色覆盖 ── */
+.ant-progress-text { color: #e2e8f0 !important; }
+.ant-collapse-header { color: #e2e8f0 !important; }
+.ant-collapse-content-box { color: #cbd5e1 !important; }
+.ant-typography { color: #e2e8f0; }
+.ant-typography.ant-typography-secondary { color: #94a3b8; }
+.ant-tag { border-color: transparent; }
+.ant-btn-text { color: #94a3b8; }
+.ant-btn-text:hover { color: #e2e8f0 !important; }
+.ant-segmented { color: #e2e8f0; }
+.ant-segmented .ant-segmented-item-label { color: #94a3b8; }
+.ant-segmented .ant-segmented-item-selected .ant-segmented-item-label { color: #e2e8f0; }
+.ant-input { color: #e2e8f0; }
+.ant-input::placeholder { color: #64748b; }
+.ant-descriptions-item-label { color: #94a3b8 !important; }
+.ant-descriptions-item-content { color: #e2e8f0 !important; }
+.ant-empty-description { color: #64748b !important; }
+.ant-spin-text { color: #94a3b8; }
+.ant-message-notice-content { background: #1e293b !important; color: #e2e8f0 !important; }
+.ant-alert-info { background: #1e293b; border-color: #334155; }
+.ant-alert-message { color: #e2e8f0 !important; }

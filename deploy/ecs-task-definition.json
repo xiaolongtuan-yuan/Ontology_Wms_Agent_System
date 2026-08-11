@@ -1,0 +1,53 @@
+{
+  "family": "wms-agent",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/wms-agent-task-role",
+  "containerDefinitions": [
+    {
+      "name": "wms-agent",
+      "image": "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/wms-agent:latest",
+      "portMappings": [
+        {
+          "containerPort": 8501,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        {
+          "name": "DEEPSEEK_BASE_URL",
+          "value": "https://api.deepseek.com/v1"
+        },
+        {
+          "name": "STATIC_DIR",
+          "value": "/app/frontend_web/dist"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "DEEPSEEK_API_KEY",
+          "valueFrom": "arn:aws:ssm:${AWS_REGION}:${AWS_ACCOUNT_ID}:parameter/wms-agent/DEEPSEEK_API_KEY"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/wms-agent",
+          "awslogs-region": "${AWS_REGION}",
+          "awslogs-stream-prefix": "wms-agent"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -f http://localhost:8501/health || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 30
+      }
+    }
+  ]
+}
